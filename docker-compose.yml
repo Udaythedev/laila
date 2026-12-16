@@ -3,13 +3,13 @@ services:
   postgres:
     image: postgres:16
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-stratus}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-stratus_dev_password}
-      POSTGRES_DB: ${POSTGRES_DB:-stratus}
+      POSTGRES_USER: ${POSTGRES_USER:-laila}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-laila_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-laila}
     ports: ["5432:5432"]
     volumes: ["pgdata:/var/lib/postgresql/data"]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U stratus"]
+      test: ["CMD-SHELL", "pg_isready -U laila"]
       interval: 5s
       retries: 10
   redis:

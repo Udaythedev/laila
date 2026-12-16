@@ -1,4 +1,4 @@
-# Stratus
+# Laila
 
 Serverless functions platform: deploy a function from Git, get an HTTPS URL, scale to zero.
 
