@@ -1,0 +1,12 @@
+# Every PR needs review from the owner of the touched area.
+/apps/api/            @SupriyoP09
+/packages/shared/     @SupriyoP09
+/services/gateway/    @kgt-alpha
+/services/invoker/    @kgt-alpha
+/services/builder/    @AnkitKrYadav
+/apps/cli/            @AnkitKrYadav
+/apps/dashboard/      @Udaythedev
+/infra/               @Udaythedev
+/.github/             @Udaythedev
+/docs/                @Udaythedev
+/contracts/           @SupriyoP09 @kgt-alpha @AnkitKrYadav @Udaythedev
