@@ -6,10 +6,12 @@
     "node": ">=26"
   },
   "scripts": {
-    "dev:infra": "docker compose up -d",
+    "dev:infra": "docker compose up -d --wait",
     "dev:infra:down": "docker compose down",
     "lint": "pnpm -r --if-present run lint",
     "typecheck": "pnpm -r --if-present run typecheck",
-    "test": "pnpm -r --if-present run test"
+    "test": "pnpm -r --if-present run test",
+    "dev:reset": "docker compose down -v",
+    "preflight": "node scripts/preflight.mjs"
   }
 }

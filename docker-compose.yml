@@ -19,14 +19,16 @@ services:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
       retries: 10
-  minio:
-    image: minio/minio
-    command: server /data --console-address ":9001"
+  # S3-compatible object storage (MinIO's Docker image was withdrawn).
+  s3:
+    image: rustfs/rustfs:latest
     environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin_dev}
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY:-laila_dev}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_KEY:-laila_dev_secret}
+      RUSTFS_VOLUMES: /data
+      RUSTFS_CONSOLE_ENABLE: "true"
     ports: ["9000:9000", "9001:9001"]
-    volumes: ["miniodata:/data"]
+    volumes: ["s3data:/data"]
 volumes:
   pgdata:
-  miniodata:
+  s3data:
