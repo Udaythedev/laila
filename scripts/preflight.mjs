@@ -21,7 +21,7 @@ const inUse = (port) => new Promise((res) => {
   s.once("connect", () => { s.destroy(); res(true); });
   s.once("error", () => res(false));
 });
-for (const [name, port] of [["Postgres", 5432], ["Redis", 6379], ["S3 storage", 9000]]) {
+for (const [name, port] of [["Postgres", 5432], ["Redis", 6379], ["S3 storage", 9000], ["S3 console", 9001]]) {
   (await inUse(port))
     ? console.log(`! port ${port} (${name}) in use: fine if Laila's containers are running`)
     : ok(`port ${port} free (${name})`);
